@@ -1,0 +1,102 @@
+body {
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+    user-select: none;
+}
+
+@keyframes screenShake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    15% { transform: translate(-14px, -10px) rotate(-1.5deg); }
+    30% { transform: translate(14px, 8px) rotate(1.5deg); }
+    45% { transform: translate(-10px, 12px) rotate(-1deg); }
+    60% { transform: translate(10px, -8px) rotate(1deg); }
+    75% { transform: translate(-6px, 6px) rotate(-0.5deg); }
+}
+
+.shake-active {
+    animation: screenShake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes throwerPose {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    30% { transform: translateY(15px) rotate(-8deg) scale(0.95); }
+    60% { transform: translateY(-20px) rotate(12deg) scale(1.08); }
+}
+
+.thrower-anim {
+    animation: throwerPose 0.55s infinite ease-in-out;
+}
+
+@keyframes angryPulse {
+    0%, 100% { transform: scale(1) rotate(-2deg); text-shadow: 0 0 25px rgba(239, 68, 68, 0.9), 4px 4px 0px #7f1d1d; }
+    50% { transform: scale(1.12) rotate(2deg); text-shadow: 0 0 45px rgba(249, 115, 22, 1), 6px 6px 0px #7f1d1d; }
+}
+
+.angry-text {
+    animation: angryPulse 0.45s infinite alternate ease-in-out;
+}
+
+@keyframes cuteBounce {
+    0%, 100% { transform: translateY(0) scaleY(1) scaleX(1); }
+    25% { transform: translateY(-24px) scaleY(1.06) scaleX(0.95) rotate(-4deg); }
+    50% { transform: translateY(0) scaleY(0.92) scaleX(1.08); }
+    75% { transform: translateY(-24px) scaleY(1.06) scaleX(0.95) rotate(4deg); }
+}
+
+@keyframes waveArmLeft {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-45deg); }
+}
+
+@keyframes waveArmRight {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(45deg); }
+}
+
+@keyframes earWiggle {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(8deg); }
+}
+
+.femboy-dance {
+    animation: cuteBounce 0.9s infinite ease-in-out;
+}
+
+.femboy-dance-delay-1 {
+    animation: cuteBounce 0.9s infinite ease-in-out 0.22s;
+}
+
+.femboy-dance-delay-2 {
+    animation: cuteBounce 0.9s infinite ease-in-out 0.45s;
+}
+
+.arm-left {
+    transform-origin: 65px 115px;
+    animation: waveArmLeft 0.45s infinite alternate ease-in-out;
+}
+
+.arm-right {
+    transform-origin: 135px 115px;
+    animation: waveArmRight 0.45s infinite alternate ease-in-out;
+}
+
+.cat-ears {
+    transform-origin: 100px 55px;
+    animation: earWiggle 0.6s infinite alternate ease-in-out;
+}
+
+@keyframes gradientParty {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.party-bg {
+    background: linear-gradient(-45deg, #2e1065, #701a75, #be185d, #4c1d95);
+    background-size: 400% 400%;
+    animation: gradientParty 6s ease infinite;
+}
+
+.neon-pink-text {
+    text-shadow: 0 0 10px #f472b6, 0 0 25px #ec4899, 0 0 45px #db2777;
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الترحيب الذكية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between relative overflow-hidden">
+
+    <div class="fixed top-4 left-4 z-50">
+        <button id="muteToggleBtn" onclick="toggleMute()" class="flex items-center gap-2 bg-slate-800/80 hover:bg-slate-700/90 backdrop-blur-md border border-slate-700 px-4 py-2.5 rounded-full shadow-lg transition-all active:scale-95 text-sm font-semibold">
+            <span id="soundIcon">🔊</span>
+            <span id="soundLabel">الصوت مفعل</span>
+        </button>
+    </div>
+
+    <main id="formScreen" class="flex-1 flex items-center justify-center p-4 z-10 transition-opacity duration-500">
+        <div class="w-full max-w-md bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="text-center mb-8 relative">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-500 text-3xl shadow-lg mb-4">
+                    ✨
+                </div>
+                <h1 class="text-3xl font-black tracking-tight text-white mb-2">بوابة الترحيب</h1>
+                <p class="text-slate-400 text-sm">أدخل اسمك واسم عائلتك لنستقبلك بالطريقة التي تليق بك</p>
+            </div>
+
+            <form id="welcomeForm" onsubmit="handleFormSubmit(event)" class="space-y-5 relative">
+                <div>
+                    <label for="firstName" class="block text-sm font-bold text-slate-300 mb-2">ادخل الاسم الاول</label>
+                    <input 
+                        type="text" 
+                        id="firstName" 
+                        required
+                        placeholder="ادخل الاسم الاول..."
+                        class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all text-base"
+                    >
+                </div>
+
+                <div>
+                    <label for="lastName" class="block text-sm font-bold text-slate-300 mb-2">اسم العائلة</label>
+                    <input 
+                        type="text" 
+                        id="lastName" 
+                        required
+                        placeholder="أدخل اسم العائلة..."
+                        class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all text-base"
+                    >
+                </div>
+
+                <div id="errorMsg" class="hidden text-rose-400 text-sm font-semibold text-center bg-rose-950/50 border border-rose-800/50 rounded-xl py-2 px-3">
+                    الرجاء إدخال الاسم الأول واسم العائلة!
+                </div>
+
+                <button 
+                    type="submit" 
+                    class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-extrabold text-lg shadow-lg shadow-indigo-600/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                >
+                    دخول 🚀
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <section id="shoeAttackScreen" class="hidden fixed inset-0 z-30 bg-gradient-to-b from-red-950 via-slate-950 to-orange-950 flex flex-col items-center justify-between overflow-hidden">
+        <canvas id="shoeCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+        <div class="relative z-30 text-center mt-14 sm:mt-16 px-4 pointer-events-none">
+            <span class="inline-block bg-red-600/30 border border-red-500/60 text-red-200 px-4 py-1 rounded-full text-sm font-bold mb-3">
+                ⚠️ إنذار طوارئ: شخص غير مرغوب فيه!
+            </span>
+            <h2 id="angryTitle" class="angry-text text-7xl sm:text-9xl font-black text-red-500 tracking-wider select-none">
+                انقلع!
+            </h2>
+            <p id="angrySubtitle" class="text-xl sm:text-2xl font-extrabold text-orange-300 mt-3 drop-shadow-md">
+                براااا! ما بدنا نشوف وجهك هون! 👟💥
+            </p>
+        </div>
+
+        <div class="relative z-10 flex flex-col items-center mb-24 sm:mb-20 pointer-events-none">
+            <div class="thrower-anim w-48 h-48 sm:w-56 sm:h-56">
+                <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-2xl">
+                    <circle cx="100" cy="100" r="85" fill="rgba(239, 68, 68, 0.2)" />
+                    <path d="M55 190 C55 140, 145 140, 145 190 Z" fill="#1e293b" stroke="#ef4444" stroke-width="3"/>
+                    <circle cx="100" cy="95" r="42" fill="#fca5a5" stroke="#7f1d1d" stroke-width="3"/>
+                    <path d="M72 78 L94 88" stroke="#450a0a" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M128 78 L106 88" stroke="#450a0a" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="83" cy="94" r="6" fill="#fef08a"/>
+                    <circle cx="83" cy="94" r="3" fill="#dc2626"/>
+                    <circle cx="117" cy="94" r="6" fill="#fef08a"/>
+                    <circle cx="117" cy="94" r="3" fill="#dc2626"/>
+                    <path d="M80 118 Q100 102 120 118 Q100 138 80 118 Z" fill="#7f1d1d"/>
+                    <path d="M128 62 L134 68 M136 60 L130 66" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M138 145 Q175 105 162 65" fill="none" stroke="#fca5a5" stroke-width="14" stroke-linecap="round"/>
+                    <g transform="translate(148, 35) rotate(-25)">
+                        <ellipse cx="18" cy="25" rx="14" ry="26" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+                        <path d="M6 20 Q18 10 30 20" fill="none" stroke="#f59e0b" stroke-width="5"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <div class="relative z-40 mb-8">
+            <button onclick="resetApp()" class="px-8 py-3.5 rounded-2xl bg-slate-900/90 hover:bg-red-600 text-white border-2 border-red-500 font-extrabold text-lg shadow-2xl transition-all transform hover:scale-105 active:scale-95 cursor-pointer">
+                حاول مرة ثانية 🏃‍♂️💨
+            </button>
+        </div>
+    </section>
+
+    <section id="yahyaPartyScreen" class="hidden fixed inset-0 z-30 party-bg flex flex-col items-center justify-between overflow-hidden">
+        <canvas id="partyCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+        <div class="relative z-20 text-center mt-14 sm:mt-16 px-4">
+            <div class="inline-flex items-center gap-2 bg-pink-500/30 backdrop-blur-md border border-pink-300/50 text-pink-100 px-5 py-1.5 rounded-full text-sm font-bold mb-4 shadow-lg">
+                <span>✨</span>
+                <span>أجواء خاصة جداً</span>
+                <span>✨</span>
+            </div>
+            <h2 class="neon-pink-text text-4xl sm:text-6xl md:text-7xl font-black text-white leading-tight">
+                أهلاً فيك يا فيمبوي 💖✨
+            </h2>
+            <p class="text-pink-200 text-lg sm:text-2xl font-bold mt-3">
+                نورت الحفلة يا أحلى يحيى! 🎀🌸
+            </p>
+        </div>
+
+        <div class="relative z-20 flex items-end justify-center gap-2 sm:gap-8 px-2 my-auto">
+            <div class="femboy-dance w-28 sm:w-40 md:w-44">
+                <svg viewBox="0 0 200 280" class="w-full h-auto drop-shadow-[0_10px_20px_rgba(236,72,153,0.6)]">
+                    <g class="cat-ears">
+                        <polygon points="62,65 52,25 85,50" fill="#f472b6" stroke="#fbcfe8" stroke-width="3"/>
+                        <polygon points="65,60 58,34 80,50" fill="#fdf2f8"/>
+                        <polygon points="138,65 148,25 115,50" fill="#f472b6" stroke="#fbcfe8" stroke-width="3"/>
+                        <polygon points="135,60 142,34 120,50" fill="#fdf2f8"/>
+                    </g>
+                    <path d="M55 95 C50 45, 150 45, 145 95 C150 120, 140 130, 135 120 L65 120 C60 130, 50 120, 55 95 Z" fill="#f9a8d4"/>
+                    <circle cx="100" cy="88" r="34" fill="#ffe4e6"/>
+                    <path d="M66 80 Q85 65 100 82 Q115 65 134 80 Q120 55 100 55 Q80 55 66 80 Z" fill="#f472b6"/>
+                    <ellipse cx="86" cy="90" rx="5" ry="7" fill="#4c1d95"/>
+                    <circle cx="84" cy="87" r="2" fill="#ffffff"/>
+                    <ellipse cx="114" cy="90" rx="5" ry="7" fill="#4c1d95"/>
+                    <circle cx="112" cy="87" r="2" fill="#ffffff"/>
+                    <ellipse cx="77" cy="98" rx="6" ry="3.5" fill="#fb7185" opacity="0.7"/>
+                    <ellipse cx="123" cy="98" rx="6" ry="3.5" fill="#fb7185" opacity="0.7"/>
+                    <path d="M93 102 Q97 107 100 102 Q103 107 107 102" fill="none" stroke="#be185d" stroke-width="2.5" stroke-linecap="round"/>
+                    <path class="arm-left" d="M65 125 Q30 95 40 70" fill="none" stroke="#f472b6" stroke-width="16" stroke-linecap="round"/>
+                    <path class="arm-right" d="M135 125 Q170 95 160 70" fill="none" stroke="#f472b6" stroke-width="16" stroke-linecap="round"/>
+                    <path d="M62 120 L138 120 L152 195 L48 195 Z" rx="20" fill="#ec4899" stroke="#fbcfe8" stroke-width="3"/>
+                    <line x1="92" y1="125" x2="92" y2="155" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="108" y1="125" x2="108" y2="155" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M100 172 C95 164, 85 168, 100 182 C115 168, 105 164, 100 172 Z" fill="#fdf2f8"/>
+                    <rect x="74" y="195" width="16" height="65" rx="8" fill="#ffffff"/>
+                    <rect x="74" y="205" width="16" height="6" fill="#f472b6"/>
+                    <rect x="74" y="218" width="16" height="6" fill="#f472b6"/>
+                    <rect x="110" y="195" width="16" height="65" rx="8" fill="#ffffff"/>
+                    <rect x="110" y="205" width="16" height="6" fill="#f472b6"/>
+                    <rect x="110" y="218" width="16" height="6" fill="#f472b6"/>
+                </svg>
+            </div>
+
+            <div class="femboy-dance-delay-1 w-32 sm:w-48 md:w-52">
+                <svg viewBox="0 0 200 280" class="w-full h-auto drop-shadow-[0_10px_25px_rgba(168,85,247,0.7)]">
+                    <g class="cat-ears">
+                        <polygon points="62,65 52,25 85,50" fill="#c084fc" stroke="#f3e8ff" stroke-width="3"/>
+                        <polygon points="138,65 148,25 115,50" fill="#c084fc" stroke="#f3e8ff" stroke-width="3"/>
+                    </g>
+                    <path d="M55 95 C50 45, 150 45, 145 95 C150 125, 140 135, 135 125 L65 125 C60 135, 50 125, 55 95 Z" fill="#d8b4fe"/>
+                    <circle cx="100" cy="88" r="34" fill="#ffe4e6"/>
+                    <path d="M66 80 Q85 65 100 82 Q115 65 134 80 Q120 55 100 55 Q80 55 66 80 Z" fill="#a855f7"/>
+                    <path d="M80 90 Q86 82 92 90" fill="none" stroke="#4c1d95" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M108 90 Q114 82 120 90" fill="none" stroke="#4c1d95" stroke-width="3.5" stroke-linecap="round"/>
+                    <ellipse cx="77" cy="98" rx="6" ry="3.5" fill="#fb7185" opacity="0.8"/>
+                    <ellipse cx="123" cy="98" rx="6" ry="3.5" fill="#fb7185" opacity="0.8"/>
+                    <path d="M92 102 Q100 114 108 102 Z" fill="#f43f5e"/>
+                    <path class="arm-left" d="M65 125 Q25 85 45 60" fill="none" stroke="#c084fc" stroke-width="16" stroke-linecap="round"/>
+                    <path class="arm-right" d="M135 125 Q175 85 155 60" fill="none" stroke="#c084fc" stroke-width="16" stroke-linecap="round"/>
+                    <path d="M60 120 L140 120 L155 198 L45 198 Z" fill="#9333ea" stroke="#f3e8ff" stroke-width="3"/>
+                    <text x="100" y="168" text-anchor="middle" fill="#fdf4ff" font-size="22" font-weight="bold">UWU</text>
+                    <rect x="74" y="198" width="16" height="65" rx="8" fill="#1e1b4b"/>
+                    <rect x="74" y="208" width="16" height="6" fill="#e879f9"/>
+                    <rect x="74" y="220" width="16" height="6" fill="#e879f9"/>
+                    <rect x="110" y="198" width="16" height="65" rx="8" fill="#1e1b4b"/>
+                    <rect x="110" y="208" width="16" height="6" fill="#e879f9"/>
+                    <rect x="110" y="220" width="16" height="6" fill="#e879f9"/>
+                </svg>
+            </div>
+
+            <div class="femboy-dance-delay-2 w-28 sm:w-40 md:w-44">
+                <svg viewBox="0 0 200 280" class="w-full h-auto drop-shadow-[0_10px_20px_rgba(244,114,182,0.6)]">
+                    <g class="cat-ears">
+                        <polygon points="62,65 52,25 85,50" fill="#38bdf8" stroke="#e0f2fe" stroke-width="3"/>
+                        <polygon points="138,65 148,25 115,50" fill="#38bdf8" stroke="#e0f2fe" stroke-width="3"/>
+                    </g>
+                    <path d="M55 95 C50 45, 150 45, 145 95 C150 120, 140 130, 135 120 L65 120 C60 130, 50 120, 55 95 Z" fill="#7dd3fc"/>
+                    <circle cx="100" cy="88" r="34" fill="#ffe4e6"/>
+                    <path d="M66 80 Q85 65 100 82 Q115 65 134 80 Q120 55 100 55 Q80 55 66 80 Z" fill="#0ea5e9"/>
+                    <ellipse cx="86" cy="90" rx="5" ry="7" fill="#0369a1"/>
+                    <circle cx="84" cy="87" r="2" fill="#ffffff"/>
+                    <ellipse cx="114" cy="90" rx="5" ry="7" fill="#0369a1"/>
+                    <circle cx="112" cy="87" r="2" fill="#ffffff"/>
+                    <ellipse cx="77" cy="98" rx="6" ry="3.5" fill="#fb7185" opacity="0.7"/>
+                    <ellipse cx="123" cy="98" rx="6" ry="3.5" fill="#fb7185" opacity="0.7"/>
+                    <path d="M93 102 Q97 107 100 102 Q103 107 107 102" fill="none" stroke="#be185d" stroke-width="2.5" stroke-linecap="round"/>
+                    <path class="arm-left" d="M65 125 Q30 95 40 70" fill="none" stroke="#38bdf8" stroke-width="16" stroke-linecap="round"/>
+                    <path class="arm-right" d="M135 125 Q170 95 160 70" fill="none" stroke="#38bdf8" stroke-width="16" stroke-linecap="round"/>
+                    <path d="M62 120 L138 120 L152 195 L48 195 Z" fill="#fdf2f8" stroke="#f472b6" stroke-width="3"/>
+                    <path d="M100 155 L105 165 L115 165 L107 172 L110 182 L100 176 L90 182 L93 172 L85 165 L95 165 Z" fill="#f472b6"/>
+                    <rect x="74" y="195" width="16" height="65" rx="8" fill="#ffffff"/>
+                    <rect x="74" y="205" width="16" height="6" fill="#38bdf8"/>
+                    <rect x="74" y="218" width="16" height="6" fill="#38bdf8"/>
+                    <rect x="110" y="195" width="16" height="65" rx="8" fill="#ffffff"/>
+                    <rect x="110" y="205" width="16" height="6" fill="#38bdf8"/>
+                    <rect x="110" y="218" width="16" height="6" fill="#38bdf8"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="relative z-30 mb-8">
+            <button onclick="resetApp()" class="px-8 py-3.5 rounded-2xl bg-white/15 hover:bg-pink-500/40 backdrop-blur-md text-white border border-pink-300/60 font-extrabold text-lg shadow-xl transition-all transform hover:scale-105 active:scale-95 cursor-pointer">
+                العودة للبداية 🌸
+            </button>
+        </div>
+    </section>
+
+    <section id="normalWelcomeScreen" class="hidden fixed inset-0 z-30 bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-4">
+        <div class="max-w-lg w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 sm:p-10 text-center shadow-2xl transform transition-all">
+            <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-4xl animate-bounce">
+                👋
+            </div>
+            <h2 id="normalWelcomeText" class="text-3xl sm:text-4xl font-black text-white mb-4 leading-relaxed">
+                أهلاً وسهلاً بك!
+            </h2>
+            <p class="text-slate-400 text-base sm:text-lg mb-8">
+                سعداء جداً بزيارتك وتواجدك معنا اليوم. نتمنى لك يوماً رائعاً ومميزاً!
+            </p>
+            <button onclick="resetApp()" class="px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-lg shadow-lg shadow-emerald-600/30 transition-all transform hover:scale-105 active:scale-95 cursor-pointer">
+                رجوع ↩️
+            </button>
+        </div>
+    </section>
+
+    <footer class="text-center py-4 text-slate-600 text-xs z-10">
+        تم التصميم بكل حب ومرح ✨
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
